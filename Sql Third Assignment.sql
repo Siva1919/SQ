@@ -1,16 +1,16 @@
-create database shiva;                                -- Creating database
-use shiva;                                            -- use database 
+create database shiva;                                
+use shiva;                                            
 INSERT INTO Branches (BranchName, City, Address, ManagerName)
 VALUES
 ('Central Branch', 'New York', '123 Wall Street, NY', 'John Doe'),
 ('Westside Branch', 'Los Angeles', '456 Sunset Blvd, LA', 'Jane Smith'),
 ('Downtown Branch', 'Chicago', '789 Michigan Ave, IL', 'Mike Johnson');
-CREATE TABLE Branches (                               -- Create table for Branches
-    BranchID INT PRIMARY KEY AUTO_INCREMENT,          -- Unique ID for each branch
-    BranchName VARCHAR(100) NOT NULL,                 -- Name of the branch
-    City VARCHAR(50),                                 -- City location
-    Address TEXT,                                     -- Full address of branch
-    ManagerName VARCHAR(100)                          -- Name of branch manager
+CREATE TABLE Branches (                               
+    BranchID INT PRIMARY KEY AUTO_INCREMENT,         
+    BranchName VARCHAR(100) NOT NULL,                 
+    City VARCHAR(50),                                
+    Address TEXT,                                     
+    ManagerName VARCHAR(100)                          
 );
 -- Insert values into Branches table
 INSERT INTO Branches (BranchName, City, Address, ManagerName)
@@ -19,13 +19,13 @@ VALUES
 ('Westside Branch', 'Los Angeles', '456 Sunset Blvd, LA', 'Jane Smith'),
 ('Downtown Branch', 'Chicago', '789 Michigan Ave, IL', 'Mike Johnson');
 
-CREATE TABLE Accounts (                               -- Create table for Accounts
-    AccountID INT PRIMARY KEY AUTO_INCREMENT,         -- Unique account number
-    CustomerID INT NOT NULL,                          -- Linked to a customer
-    BranchID INT NOT NULL,                            -- Linked to the branch where opened
-    AccountType ENUM('Savings', 'Checking') NOT NULL, -- Type of account
-    Balance DECIMAL(12,2) DEFAULT 0.00,               -- Current account balance
-    CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,    -- When the account was created
+CREATE TABLE Accounts (                               
+    AccountID INT PRIMARY KEY AUTO_INCREMENT,         
+    CustomerID INT NOT NULL,                          
+    BranchID INT NOT NULL,                           
+    AccountType ENUM('Savings', 'Checking') NOT NULL, 
+    Balance DECIMAL(12,2) DEFAULT 0.00,               
+    CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,    
     FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID),
     FOREIGN KEY (BranchID) REFERENCES Branches(BranchID)
 );             
@@ -48,6 +48,10 @@ CREATE TABLE Transaction (                           	-- create table for Transa
     FOREIGN KEY (AccountID) REFERENCES Accounts(AccountID),
     FOREIGN KEY (RelatedAccountID) REFERENCES Accounts(AccountID)
 );
+-- alter
+alter table branches add phno bigint;
+alter table branches drop column phno;
+
 -- Deposit into Alice's Savings account (AccountID = 1)
 INSERT INTO Transaction (AccountID, TransactionType, Amount)
 VALUES (1, 'Deposit', 500.00);
